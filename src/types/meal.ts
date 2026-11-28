@@ -32,7 +32,8 @@ export interface MacroSummary {
   proteins: number;
   fats: number;
   calories: number;
-  caloriesGoal: number;
+  // null enquanto o usuário não cadastrou a meta calórica
+  caloriesGoal: number | null;
 }
 
 export interface MealsSummary {

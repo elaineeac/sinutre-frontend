@@ -9,7 +9,10 @@ import { MealsTable } from '@/components/meals/MealsTable';
 import { AddMealModal } from '@/components/modal/AddMealModal';
 import { useAuth } from '@/context/AuthContext';
 import { Meal } from '@/types/mealSummary';
+import type { MacroSummary } from '@/types/meal';
 import { api } from '@/lib/api';
+import { getProfile } from '@/services/profileService';
+import { Link } from 'react-router-dom';
 
 import {
   //MACRO_SUMMARY,
@@ -32,10 +35,8 @@ interface DashboardPageProps {
 
 export function DashboardPage({ drawerId }: DashboardPageProps) {
   const { user } = useAuth();
-  if (!user){
-    return <></>
-  }
   const modal = useMealModal();
+  const [goal, setGoal] = useState<number | null>(null);
 
   const [meals, setMeals] = useState<Meal[]>([]);
   const [loading, setLoading] = useState(true);
@@ -51,6 +52,11 @@ export function DashboardPage({ drawerId }: DashboardPageProps) {
 
   useEffect(() => {
     loadMeals();
+
+    // Meta calórica cadastrada pelo usuário (vem do banco de dados).
+    getProfile()
+      .then((profile) => setGoal(profile.targetCalories))
+      .catch(() => setGoal(null));
   }, []);
 
   const mealsSummary = useMemo(() => {
@@ -89,7 +95,7 @@ export function DashboardPage({ drawerId }: DashboardPageProps) {
     return meals.filter((meal) => {
       const date = new Date(meal.eatTime);
       return (
-        date.getDay() === today.getDay() &&
+        date.getDate() === today.getDate() &&
         date.getMonth() === today.getMonth() &&
         date.getFullYear() === today.getFullYear()
       );
@@ -108,11 +114,15 @@ export function DashboardPage({ drawerId }: DashboardPageProps) {
         fats: 0,
         calories: 0,
 
-        caloriesGoal: 1000, //ainda não veio do banco de dados
-      },
+        caloriesGoal: goal,
+      } as MacroSummary,
     );
-  }, [meals]);
+  }, [meals, goal]);
 
+
+  if (!user) {
+    return <></>;
+  }
 
   if (loading) {
     return (
@@ -132,6 +142,26 @@ export function DashboardPage({ drawerId }: DashboardPageProps) {
         />
 
         <MacroStatsBar summary={macroSummary} />
+
+        {goal === null && (
+          <div role="alert" className="alert alert-info">
+            <span>
+              Você ainda não definiu sua meta calórica diária.{' '}
+              <Link to="/settings" className="link font-semibold">
+                Cadastrar agora
+              </Link>
+            </span>
+          </div>
+        )}
+
+        {goal !== null && macroSummary.calories > goal && (
+          <div role="alert" className="alert alert-error">
+            <span>
+              Atenção: você ultrapassou sua meta diária em{' '}
+              {Math.round(macroSummary.calories - goal)} kcal.
+            </span>
+          </div>
+        )}
 
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-6 items-stretch">
           <TotalMealsCard summary={mealsSummary} />

@@ -5,13 +5,14 @@ import {
   useState,
 } from 'react';
 
-import { api } from '@/lib/api';
+import { api, clearToken } from '@/lib/api';
 import type { User } from '@/types/user';
 
 interface AuthContextData {
   user: User | null;
   loading: boolean;
   refreshUser: () => Promise<void>;
+  logout: () => void;
 }
 
 const AuthContext =
@@ -42,6 +43,14 @@ export function AuthProvider({
     }
   }
 
+  // Encerra a sessão: apaga o token e volta para a tela de login.
+  // O reload completo zera qualquer estado em memória da sessão anterior.
+  function logout() {
+    clearToken();
+    setUser(null);
+    window.location.assign('/login');
+  }
+
   useEffect(() => {
     refreshUser().finally(() =>
       setLoading(false),
@@ -54,6 +63,7 @@ export function AuthProvider({
         user,
         loading,
         refreshUser,
+        logout,
       }}
     >
       {children}

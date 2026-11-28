@@ -2,6 +2,7 @@
 import { NAV_ITEMS } from '@/constants/navigation';
 import { SidebarBrand } from './SidebarBrand';
 import { SidebarItem } from './SidebarItem';
+import { SidebarLogout } from './SidebarLogout';
 
 interface SidebarProps {
   drawerId: string;
@@ -35,6 +36,7 @@ export function Sidebar({ drawerId }: SidebarProps) {
             />
           ))}
         </ul>
+        <SidebarLogout expanded={expanded} />
       </div>
     </aside>
   );
