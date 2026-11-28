@@ -1,9 +1,5 @@
 # Sinutre — Projeto Final
 
-**Frontend (Vercel):** https://SEU-FRONTEND.vercel.app
-**Backend (Railway):** https://SEU-BACKEND.up.railway.app
-**Repositório do backend:** https://github.com/SEU-USUARIO/sinutre-backend
-
 Evolução do MVP Sinutre (React + Vite + Tailwind/daisyUI no frontend; Express + Prisma + PostgreSQL no backend).
 
 ## Funcionalidades desenvolvidas
