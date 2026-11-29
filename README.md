@@ -1,5 +1,10 @@
 # Sinutre — Projeto Final
 
+**Frontend (Vercel):** https://sinutre-frontend-psi-two.vercel.app
+**Backend (Railway):** https://sinutre-backend-production-7fe1c2b2.up.railway.app
+**Repositório do frontend:** https://github.com/elaineeac/sinutre-frontend
+**Repositório do backend:** https://github.com/elaineeac/sinutre-backend
+
 Evolução do MVP Sinutre (React + Vite + Tailwind/daisyUI no frontend; Express + Prisma + PostgreSQL no backend).
 
 ## Funcionalidades desenvolvidas
@@ -28,9 +33,12 @@ Evolução do MVP Sinutre (React + Vite + Tailwind/daisyUI no frontend; Express 
 - [12] **Mudar as cores** — *Configurações → Aparência*: Verde, Oceano, Pôr do sol e Escuro; a escolha fica salva no navegador.
 
 ### Outros ajustes
+- Gráfico de calorias por dia (últimos 7 dias) na página de métricas, com os dias acima da meta destacados.
+- Aviso no dashboard quando a meta calórica ainda não foi cadastrada, com link para cadastrar.
+- Cadastro de refeição: data e horário já vêm preenchidos, mensagens de erro aparecem na tela (ex.: nenhum alimento adicionado) e a data é enviada com fuso horário.
 - Validação dos dados de criação de refeição no backend (400 em vez de erro não tratado).
 - Busca de alimentos sem diferenciar maiúsculas/minúsculas; página de alimentos lista todos (`GET /foods/all`), sem o limite de 10.
-- Correção de hooks condicionais no `DashboardPage`.
+- Correção de hooks condicionais no `DashboardPage` e no `AddMealModal`.
 
 ## Rodando localmente
 
