@@ -18,6 +18,7 @@ export function MealMetadataForm( {meal, setMeal} : MealMetadataProp) {
           type="text"
           placeholder="Ex: almoço pós treino"
           className="input input-bordered w-full"
+          value={meal.description}
           onChange={(e) =>
                 setMeal({
                   ...meal,
@@ -31,7 +32,7 @@ export function MealMetadataForm( {meal, setMeal} : MealMetadataProp) {
         <select
           id="meal-category"
           className="select select-bordered w-full"
-          defaultValue={meal.type}
+          value={meal.type}
           disabled={true}
           onChange={(e) =>
                 setMeal({
@@ -56,6 +57,7 @@ export function MealMetadataForm( {meal, setMeal} : MealMetadataProp) {
           id="meal-datetime"
           type="datetime-local"
           className="input input-bordered w-full"
+          value={meal.eatTime}
           onChange={(e) =>
                 setMeal({
                   ...meal,
